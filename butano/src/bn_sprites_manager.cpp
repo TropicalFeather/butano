@@ -879,6 +879,9 @@ void set_window_enabled(id_type id, bool window_enabled)
                         "Blending and window can't be enabled at the same time");
 
         hw::sprites::set_window_enabled(window_enabled, handle);
+
+        // The fade opt-out bit depends on the window flag, so reapply it
+        hw::sprites::set_blending_enabled(item->blending_enabled, display_manager::blending_fade_enabled(), handle);
         _update_indexes_to_commit(*item);
     }
 }

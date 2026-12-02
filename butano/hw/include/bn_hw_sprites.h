@@ -44,7 +44,8 @@ namespace bn::hw::sprites
                                               bool mosaic_enabled, bool blending_enabled, bool window_enabled,
                                               bool fade_enabled)
     {
-        if(fade_enabled)
+        // Window sprites aren't drawn, so they skip the fade opt-out (semi-transparent + window is a prohibited mode)
+        if(fade_enabled && ! window_enabled)
         {
             blending_enabled = ! blending_enabled;
         }
@@ -293,7 +294,8 @@ namespace bn::hw::sprites
 
     inline void set_blending_enabled(bool blending_enabled, bool fade_enabled, handle_type& sprite)
     {
-        if(fade_enabled)
+        // Window sprites aren't drawn, so they skip the fade opt-out (semi-transparent + window is a prohibited mode)
+        if(fade_enabled && ! (sprite.attr0 & ATTR0_WINDOW))
         {
             blending_enabled = ! blending_enabled;
         }
